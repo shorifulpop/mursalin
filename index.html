@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Automation — 3-Month Attachment Presentation</title>
+  <meta name="description" content="Polytechnic Institute 3-Month Industrial Attachment Group Presentation on Electrical & Industrial Automation." />
+
+  <!-- Web Fonts (gracefully falls back to crisp system fonts when presented 100% offline from USB) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- TOP MINIMAL CHAPTER RIBBON -->
+    <header class="chapter-ribbon" id="chapterRibbon">
+      <div class="ribbon-brand" id="ribbonBrand" title="Return to Cover Slide">
+        <div class="ribbon-crest-wrap">
+          <img
+            id="ribbonLogoImg"
+            class="ribbon-crest"
+            src="assets/logo.png"
+            alt="Institute Crest"
+          />
+          <span class="ribbon-crest-fallback" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+              <rect x="2" y="2" width="36" height="36" rx="9" fill="#14161A" />
+              <path d="M22 7L12 22h7l-1 11 10-15h-7l1-11z" fill="#D9480F" />
+              <circle cx="30" cy="30" r="3" fill="#0F766E" />
+            </svg>
+          </span>
+        </div>
+        <div class="ribbon-brand-text">
+          <span class="ribbon-institute" id="ribbonInstituteName">Polytechnic Institute</span>
+          <span class="ribbon-dept" id="ribbonDeptName">Electrical Technology</span>
+        </div>
+      </div>
+
+      <nav class="chapter-tabs" id="chapterTabs" aria-label="Presentation Chapters">
+        <span class="chapter-underline" id="chapterUnderline" aria-hidden="true"></span>
+      </nav>
+
+      <div class="ribbon-meta">
+        <span class="mode-badge" id="modeBadge">3-Month Attachment</span>
+      </div>
+
+      <div class="ribbon-progress-track" aria-hidden="true">
+        <div class="ribbon-progress-bar" id="ribbonProgressBar"></div>
+      </div>
+    </header>
+
+    <!-- FULL-VIEWPORT HORIZONTAL SLIDE STAGE -->
+    <main class="stage-viewport" id="stageViewport" aria-live="polite">
+      <div class="slides-track" id="slidesTrack">
+        <!-- All 28 continuous slides rendered here by deck-engine.js -->
+      </div>
+    </main>
+
+    <!-- BOTTOM FLOATING GLASS CONTROL DOCK -->
+    <nav class="control-dock" id="controlDock" aria-label="Presentation Controls">
+      <button type="button" class="dock-btn dock-nav-btn" id="btnPrev" title="Previous Slide (Left Arrow)">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12.5 15L7.5 10L12.5 5" />
+        </svg>
+        <span>Prev</span>
+      </button>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <button type="button" class="dock-counter-btn" id="btnCounterOverview" title="Open Slide Overview Grid (G)">
+        <span class="dock-counter-current" id="slideCurrentNum">01</span>
+        <span class="dock-counter-sep">/</span>
+        <span class="dock-counter-total" id="slideTotalNum">28</span>
+      </button>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <button type="button" class="dock-btn dock-icon-btn" id="btnOverview" title="Overview Grid (G)" aria-expanded="false">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="2.5" width="6" height="6" rx="1.2" />
+          <rect x="11.5" y="2.5" width="6" height="6" rx="1.2" />
+          <rect x="2.5" y="11.5" width="6" height="6" rx="1.2" />
+          <rect x="11.5" y="11.5" width="6" height="6" rx="1.2" />
+        </svg>
+        <span class="dock-label-hide-sm">Overview</span>
+      </button>
+
+      <button type="button" class="dock-btn dock-icon-btn" id="btnFullscreen" title="Toggle Fullscreen (F)">
+        <svg id="iconFsEnter" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7.5V3h4.5M17 7.5V3h-4.5M3 12.5V17h4.5M17 12.5V17h-4.5" />
+        </svg>
+        <svg id="iconFsExit" class="is-hidden" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7.5 3v4.5H3M12.5 3v4.5H17M7.5 17v-4.5H3M12.5 17v-4.5H17" />
+        </svg>
+        <span class="dock-label-hide-sm">Fullscreen</span>
+      </button>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <button type="button" class="dock-btn dock-nav-btn dock-next-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">
+        <span>Next</span>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7.5 5L12.5 10L7.5 15" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- VISUAL THUMBNAIL OVERVIEW GRID MODAL -->
+    <section
+      class="overview-modal"
+      id="overviewModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Slide Overview Map"
+    >
+      <div class="overview-header">
+        <div class="overview-title-group">
+          <span class="overview-eyebrow">SLIDE NAVIGATOR</span>
+          <h2 class="overview-heading">Presentation Overview Map</h2>
+        </div>
+        <div class="overview-actions">
+          <span class="overview-hint">Click any slide to jump · Press <kbd>Esc</kbd> or <kbd>G</kbd> to close</span>
+          <button type="button" class="overview-close-btn" id="btnCloseOverview" aria-label="Close Overview">
+            ✕ Close
+          </button>
+        </div>
+      </div>
+      <div class="overview-body" id="overviewBody"></div>
+    </section>
+  </div>
+
+  <!-- Classic defer scripts for 100% offline file:// USB compatibility -->
+  <script defer src="js/slides-data.js"></script>
+  <script defer src="js/diagrams-svg.js"></script>
+  <script defer src="js/deck-engine.js"></script>
+</body>
+</html>

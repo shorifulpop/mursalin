@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সহজ বাংলা স্পিকিং গাইড — 28 Slides</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --card: #FFFFFF;
+      --border: #E5E2DA;
+      --ink: #14161A;
+      --body: #2C333F;
+      --muted: #5C6472;
+      --copper: #D9480F;
+      --copper-soft: #FFF1EB;
+      --teal: #0F766E;
+      --teal-soft: #EBF9F7;
+      --script-size: 18px;
+    }
+
+    body.is-night {
+      --bg: #10141C;
+      --card: #171D28;
+      --border: #263144;
+      --ink: #F1F5F9;
+      --body: #CBD5E1;
+      --muted: #94A3B8;
+      --copper: #F97316;
+      --copper-soft: rgba(249, 115, 22, 0.14);
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Hind Siliguri', 'Inter', 'Nirmala UI', system-ui, sans-serif;
+      line-height: 1.75;
+      padding-bottom: 56px;
+      transition: background 220ms, color 220ms;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .guide-title {
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .private-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--copper-soft);
+      color: var(--copper);
+    }
+
+    .controls { display: flex; gap: 6px; }
+
+    .ctrl-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex-shrink: 0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.is-active {
+      background: var(--copper);
+      border-color: var(--copper);
+      color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .script-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 18px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .script-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .slide-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--copper-soft);
+      color: var(--copper);
+    }
+
+    .time-cue {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .script-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .script-body {
+      font-size: var(--script-size);
+      color: var(--body);
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="guide-title">
+          <span>সহজ বাংলা স্পিকিং গাইড</span>
+          <span class="private-pill">PHONE ONLY · 28 SLIDES</span>
+        </div>
+        <div class="controls">
+          <button type="button" class="ctrl-btn" id="btnFontDec">A−</button>
+          <button type="button" class="ctrl-btn" id="btnFontInc">A+</button>
+          <button type="button" class="ctrl-btn" id="btnTheme">🌙 Night</button>
+        </div>
+      </div>
+
+      <nav class="filter-tabs" id="filterTabs">
+        <button type="button" class="filter-btn is-active" data-filter="all">সব স্লাইড (28)</button>
+        <button type="button" class="filter-btn" data-filter="cover">Cover</button>
+        <button type="button" class="filter-btn" data-filter="m1">01 Wiring</button>
+        <button type="button" class="filter-btn" data-filter="m2">02 Motors</button>
+        <button type="button" class="filter-btn" data-filter="m3">03 Relays</button>
+        <button type="button" class="filter-btn" data-filter="m4">04 Timer/VFD</button>
+        <button type="button" class="filter-btn" data-filter="m5">05 PLC/HMI</button>
+        <button type="button" class="filter-btn" data-filter="project">Project</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="summary-bar">
+      <span>সহজ সংক্ষিপ্ত স্ক্রিপ্ট · মোট সময় ~১৪–১৫ মিনিট</span>
+      <span id="visibleCount">২৮টি স্লাইড</span>
+    </div>
+    <div id="scriptList"></div>
+  </main>
+
+  <script src="../js/slides-data.js"></script>
+  <script>
+    (function () {
+      const cfg = (window.DECK_APP && window.DECK_APP.GROUP_CONFIG) || {
+        instituteName: 'Polytechnic Institute',
+        members: [
+          { id: 1, name: '[Member 1 Name]' },
+          { id: 2, name: '[Member 2 Name]' },
+          { id: 3, name: '[Member 3 Name]' },
+          { id: 4, name: '[Member 4 Name]' },
+          { id: 5, name: '[Member 5 Name]' }
+        ]
+      };
+      const m = (id) => (cfg.members.find((x) => x.id === id) || { name: `Member ${id}` }).name;
+
+      const SCRIPTS = [
+        {
+          slide: '01 / 28', group: 'cover', who: 'Team Intro', time: '⏱ ~35s',
+          title: 'Cover Slide — ৫ জন সদস্যের পরিচিতি',
+          text: `আসসালামু আলাইকুম। সম্মানিত শিক্ষকবৃন্দ, আমরা ${cfg.instituteName}-এর ইলেকট্রিক্যাল টেকনোলজি বিভাগের ৫ জন শিক্ষার্থী আজ আমাদের ৩ মাসের ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্টের প্রেজেন্টেশন তুলে ধরছি। আমাদের টিমে আছে ${m(1)}, ${m(2)}, ${m(3)}, ${m(4)} এবং ${m(5)}। আমরা একে একে হাউস ওয়্যারিং, মোটর কন্ট্রোল, রিলে ও ATS, VFD এবং PLC নিয়ে সহজভাবে আলোচনা করব।`
+        },
+        /* TOPIC 1 */
+        {
+          slide: '02 / 28', group: 'm1', who: `M1 · ${m(1)}`, time: '⏱ ~30s',
+          title: 'Topic 01 Hardware — ডোমেস্টিক ডিস্ট্রিবিউশন বোর্ড (DB)',
+          text: `আমি ${m(1)}, প্রথমে ডোমেস্টিক হাউস ওয়্যারিং নিয়ে বলব। ছবিতে একটি সাধারণ বাসাবাড়ির DB বক্স দেখা যাচ্ছে—যেখানে মেইন ২৩০ ভোল্ট লাইন RCCB ও MCB-র মাধ্যমে লাইট, ফ্যান ও সকেটে নিরাপদে ভাগ হয়ে যায়।`
+        },
+        {
+          slide: '03 / 28', group: 'm1', who: `M1 · ${m(1)}`, time: '⏱ ~35s',
+          title: 'Workshop Safety & LOTO Protocol',
+          text: `ইলেকট্রিক্যাল কাজে হাত দেওয়ার আগে ৩টি নিয়ম মানতে হয়: ১) LOTO—মেইন ব্রেকার বন্ধ করে তালা-ট্যাগ লাগানো, ২) মাল্টিমিটার দিয়ে ০.০ ভোল্ট নিশ্চিত করা, ৩) ইনসুলেটেড গ্লাভস, জুতা ও ১০০০V টুলস ব্যবহার করা।`
+        },
+        {
+          slide: '04 / 28', group: 'm1', who: `M1 · ${m(1)}`, time: '⏱ ~35s',
+          title: 'Single-Phase 230V Wiring & Color Codes',
+          text: `২৩০ ভোল্ট ওয়্যারিংয়ে লাল/বাদামি হলো ফেজ, নীল/কালো নিউট্রাল এবং সবুজ-হলুদ আর্থিং। সব লাইট-সকেট প্যারালালে থাকে যাতে একটি বন্ধ হলে অন্যগুলো চলে। লাইটের জন্য ১.৫ মিমি, সকেটে ২.৫ মিমি এবং এসি-তে ৪.০ মিমি তার ব্যবহার হয়।`
+        },
+        {
+          slide: '05 / 28', group: 'm1', who: `M1 · ${m(1)}`, time: '⏱ ~40s',
+          title: 'MCB vs 30mA RCCB & Earthing',
+          text: `MCB ওভারলোড ও শর্ট-সার্কিট থেকে কেবল ও যন্ত্রপাতি বাঁচায়। আর ৩০ মিলিঅ্যাম্পিয়ার RCCB মানুষের জীবন বাঁচায়—যেকোনো লিকেজ বা শক লাগলে ৩০ মিলিসেকেন্ডের কম সময়ে বিদ্যুৎ কেটে দেয়। সাথে ভালো আর্থিং (<২ ওহম) থাকা জরুরি।`
+        },
+        {
+          slide: '06 / 28', group: 'm1', who: `M1 · ${m(1)}`, time: '⏱ ~35s',
+          title: 'Two-Way Staircase Switching (SPDT)',
+          text: `সিঁড়ির একটি লাইট নিচতলা ও দোতলা দুই জায়গা থেকেই অন-অফ করতে দুটি SPDT সুইচ লাগে। ডায়াগ্রামে দেখুন—দুটি সুইচ একদিকে থাকলে বাতি জ্বলে, আর যেকোনো একটি উল্টালেই বাতি নিভে যায়।`
+        },
+
+        /* TOPIC 2 */
+        {
+          slide: '07 / 28', group: 'm2', who: `M2 · ${m(2)}`, time: '⏱ ~30s',
+          title: 'Topic 02 Hardware — ৩-ফেজ মোটর ও স্টার্টার প্যানেল',
+          text: `আমি ${m(2)}, এখন ৩-ফেজ মোটর কন্ট্রোল নিয়ে বলব। কারখানার ৪০০ ভোল্ট মোটর সরাসরি সুইচে চালানো ঝুঁকিপূর্ণ, তাই ম্যাগনেটিক কন্টাক্টর এবং ওভারলোড রিলে (OLR) দিয়ে নিরাপদে কন্ট্রোল করা হয়।`
+        },
+        {
+          slide: '08 / 28', group: 'm2', who: `M2 · ${m(2)}`, time: '⏱ ~35s',
+          title: '6-Terminal Motor Box, Contactor & OLR',
+          text: `মোটরের টার্মিনাল বক্সে ৬টি পিন থাকে। উপরের ৩টি পিন শর্ট করলে Star (২৩০V/কয়েল) আর ৩টি খাড়া পাত দিলে Delta (৪০০V পূর্ণ শক্তি) হয়। কন্টাক্টর মোটর চালায় আর OLR-এর ৯৫-৯৬ পিন অতিরিক্ত গরমে মোটর বন্ধ করে।`
+        },
+        {
+          slide: '09 / 28', group: 'm2', who: `M2 · ${m(2)}`, time: '⏱ ~35s',
+          title: 'Direct-On-Line (DOL) Motor Starter',
+          text: `৫ কিলোওয়াট পর্যন্ত মোটরে DOL স্টার্টার চলে। START চাপলে KM1 কন্টাক্টর অন হয় এবং এর ১৩-১৪ হোল্ডিং কন্টাক্ট বাটন ছেড়ে দিলেও মোটর চালু রাখে। কারেন্ট চলে গেলে কন্টাক্টর খুলে যায়—ফলে নিজে থেকে মোটর চালু হয় না।`
+        },
+        {
+          slide: '10 / 28', group: 'm2', who: `M2 · ${m(2)}`, time: '⏱ ~40s',
+          title: 'Forward / Reverse Starter & Interlocking',
+          text: `L1 ও L3 ফেজ বদল করলে মোটর উল্টো দিকে ঘোরে। কিন্তু KM1 ও KM2 একসাথে অন হলে শর্ট-সার্কিট হবে! তাই ল্যাডারে Cross-Wired NC Interlock দেওয়া হয়—ফলে একটি চালু থাকলে অন্যটি কখনোই চালু হতে পারে না।`
+        },
+        {
+          slide: '11 / 28', group: 'm2', who: `M2 · ${m(2)}`, time: '⏱ ~40s',
+          title: 'Automatic Star-Delta (Y-Δ) Starter',
+          text: `বড় মোটর শুরুতে অনেক কারেন্ট টানে। তাই প্রথমে KM1+KM2 দিয়ে Star মোডে মাত্র ৩৩% কারেন্টে মোটর স্মুথলি চালু হয়। কয়েক সেকেন্ড পর টাইমার T1 স্বয়ংক্রিয়ভাবে KM2 বন্ধ করে KM3 Delta চালু করে পূর্ণ ১০০% শক্তি দেয়।`
+        },
+
+        /* TOPIC 3 */
+        {
+          slide: '12 / 28', group: 'm3', who: `M3 · ${m(3)}`, time: '⏱ ~30s',
+          title: 'Topic 03 Hardware — রিলে ও ATS প্যানেল',
+          text: `আমি ${m(3)}, এখন রিলে লজিক ও ATS নিয়ে বলব। ছবিতে ডিন-রেইল রিলে ও ATS সুইচ দেখছেন—ছোট সিগন্যালে বড় সার্কিট অটোমেটিক কন্ট্রোল ও নিরাপদ ব্যাকআপ পাওয়ারের জন্য এগুলো ব্যবহার হয়।`
+        },
+        {
+          slide: '13 / 28', group: 'm3', who: `M3 · ${m(3)}`, time: '⏱ ~35s',
+          title: 'Electromagnetic Relay & Self-Holding',
+          text: `রিলেতে COM, NC ও NO পিন থাকে। কয়েলে পাওয়ার দিলে চুম্বক কমনকে NC থেকে NO-তে নিয়ে যায়। START বাটনের সাথে প্যারালালে R1-NO জুড়লে একবার চাপলেই রিলে ল্যাচ হয়ে চালু থাকে।`
+        },
+        {
+          slide: '14 / 28', group: 'm3', who: `M3 · ${m(3)}`, time: '⏱ ~35s',
+          title: 'Multi-Relay Priority Interlocking',
+          text: `এখানে PB1 চাপলে R1 ও R2 একসাথে চলে। কিন্তু প্রায়োরিটি বাটন PB3 চাপলেই R3 চালু হয় এবং উপরে থাকা R3-NC খুলে গিয়ে মুহূর্তেই R1 ও R2 বন্ধ করে দেয়—জরুরি লোড চালানোর জন্য এটি খুব কাজে লাগে।`
+        },
+        {
+          slide: '15 / 28', group: 'm3', who: `M3 · ${m(3)}`, time: '⏱ ~40s',
+          title: 'ATS — Automatic Transfer Switch',
+          text: `ATS বিদ্যুৎ চলে গেলে নিজে থেকেই জেনারেটরে লাইন শিফট করে। প্রথমে গ্রিড KM_G বন্ধ হয়, জেনারেটর চালু হয়ে ১০–১৫ সেকেন্ড ওয়ার্ম-আপ নেয়, তারপর KM_DG লোডে যুক্ত হয়। ইন্টারলক থাকায় দুই লাইন কখনো মিশে না।`
+        },
+        {
+          slide: '16 / 28', group: 'm3', who: `M3 · ${m(3)}`, time: '⏱ ~35s',
+          title: '1-PB Toggle & Fail-Safe NC E-Stop',
+          text: `৩টি রিলের ফ্লিপ-ফ্লপ দিয়ে একটি বাটনেই প্রথম চাপে অন এবং দ্বিতীয় চাপে অফ করা যায়। আর ইমার্জেন্সি স্টপ সবসময় NC কন্টাক্টে তার জোড়া হয়—যাতে তার ছিঁড়ে গেলেও মেশিন থামে এবং লাল অ্যালার্ম বাজে।`
+        },
+
+        /* TOPIC 4 */
+        {
+          slide: '17 / 28', group: 'm4', who: `M4 · ${m(4)}`, time: '⏱ ~30s',
+          title: 'Topic 04 Hardware — টাইমার, কাউন্টার ও VFD',
+          text: `আমি ${m(4)}, এখন টাইমার, ডিজিটাল কাউন্টার এবং VFD নিয়ে বলব। টাইমার সময় নিয়ন্ত্রণ করে, কাউন্টার প্রোডাক্ট গুনে আর VFD ফ্রিকোয়েন্সি বদলে মোটরের স্পিড ও বিদ্যুৎ বিল কমায়।`
+        },
+        {
+          slide: '18 / 28', group: 'm4', who: `M4 · ${m(4)}`, time: '⏱ ~35s',
+          title: '14-Pin On-Delay Timer (H3Y-4)',
+          text: `H3Y-4 ১৪-পিন টাইমারের পিনআউট খুব সহজ: ১৩–১৪ কয়েল, ৯–১২ কমন, ১–৪ NC এবং ৫–৮ NO। কয়েলে পাওয়ার দিলে সময় গুনতে শুরু করে, আর সময় শেষ হলেই ৫–৮ NO পিন বন্ধ হয়ে লোড চালু করে।`
+        },
+        {
+          slide: '19 / 28', group: 'm4', who: `M4 · ${m(4)}`, time: '⏱ ~40s',
+          title: 'Traffic Sequencer & 8-Pin Counter + NPN Sensor',
+          text: `বামে ৩টি টাইমার একটার পর একটা চালু হয়ে সবুজ-হলুদ-লাল ট্রাফিক লাইট চালায়। ডানে ৩-ওয়্যার NPN সেন্সর (বাদামি +২৪V, নীল ০V, কালো সিগন্যাল) পণ্য গুনছে—প্রিসেট ১০ পূর্ণ হলেই ৮-পিন কাউন্টার বেল্ট থামিয়ে দেয়।`
+        },
+        {
+          slide: '20 / 28', group: 'm4', who: `M4 · ${m(4)}`, time: '⏱ ~35s',
+          title: 'VFD Architecture & Constant V/f Law',
+          text: `VFD ৩ ধাপে কাজ করে: ১) Rectifier ৫০Hz AC-কে DC বানায়, ২) Capacitor ব্যাংক সেটাকে মসৃণ ৫৪০V DC করে, ৩) IGBT ইনভার্টার ০ থেকে ৫০Hz ভ্যারিয়েবল PWM AC বানায়। V/f অনুপাত স্থির রাখায় মোটরের টর্ক কমে না।`
+        },
+        {
+          slide: '21 / 28', group: 'm4', who: `M4 · ${m(4)}`, time: '⏱ ~40s',
+          title: 'VFD Speed Formula & 30–50% Energy Saving',
+          text: `Ns = 120f/P সূত্র মেনে VFD ফ্রিকোয়েন্সি কমিয়ে-বাড়িয়ে স্পিড নিয়ন্ত্রণ করে এবং সফট-স্টার্ট দেয়। সবচেয়ে বড় সুবিধা হলো—পাম্প বা ফ্যানের স্পিড মাত্র ২০% কমালেই (৫০Hz → ৪০Hz) বিদ্যুৎ খরচ প্রায় ৪৯% কমে যায়!`
+        },
+
+        /* TOPIC 5 */
+        {
+          slide: '22 / 28', group: 'm5', who: `M5 · ${m(5)}`, time: '⏱ ~30s',
+          title: 'Topic 05 Hardware — Siemens S7-1200 PLC & HMI',
+          text: `আমি ${m(5)}, শেষ অধ্যায় Siemens S7-1200 PLC ও টাচ HMI নিয়ে বলব। PLC একটি ছোট ইন্ডাস্ট্রিয়াল কম্পিউটার যা প্রোগ্রাম দিয়ে পুরো ফ্যাক্টরি চালায়, আর সবুজ PROFINET কেবলে HMI স্ক্রিনে সবকিছু লাইভ দেখা যায়।`
+        },
+        {
+          slide: '23 / 28', group: 'm5', who: `M5 · ${m(5)}`, time: '⏱ ~35s',
+          title: 'PLC 3-Step Millisecond Scan Cycle',
+          text: `PLC প্রতি ১–১০ মিলিসেকেন্ডে ৩টি কাজ বারবার করে: ১) ফিল্ডের সেন্সর থেকে ইনপুট (%I) পড়ে, ২) TIA Portal-এর Ladder Logic হিসাব করে, ৩) মোটর ও বাতিতে আউটপুট (%Q) পাঠায়।`
+        },
+        {
+          slide: '24 / 28', group: 'm5', who: `M5 · ${m(5)}`, time: '⏱ ~40s',
+          title: 'S7-1200 Conveyor Box Counter (CTU %DB1)',
+          text: `আমাদের কনভেয়ার প্রজেক্টে সেন্সর %I0.2 প্রতিটি বক্স গুনে CTU %DB1 কাউন্টারে পাঠায়। ১০টি বক্স পূর্ণ হলেই বেল্ট %Q0.0 নিজে থেকে থেমে যায় এবং ১Hz ক্লক বিট দিয়ে %Q0.1 বাতিটি ব্লিঙ্ক করতে থাকে।`
+        },
+        {
+          slide: '25 / 28', group: 'm5', who: `M5 · ${m(5)}`, time: '⏱ ~40s',
+          title: 'Water Tank Hysteresis (20% → 85%) & PLC Traffic',
+          text: `পানির ট্যাংকে ২০% নিচে নামলেই পাম্প (%Q0.2) চালু হয় এবং ৮৫% পূর্ণ না হওয়া পর্যন্ত চলে। এতে ঢেউয়ের কারণে পাম্প বারবার অন-অফ হয় না এবং মোটর দীর্ঘদিন ভালো থাকে। সাথে সফটওয়্যার TON টাইমারে ট্রাফিক লাইটও করা যায়।`
+        },
+        {
+          slide: '26 / 28', group: 'm5', who: `M5 · ${m(5)}`, time: '⏱ ~35s',
+          title: 'HMI SCADA Integration & Takeaways',
+          text: `একটি মাত্র PROFINET কেবলে HMI, PLC ও VFD যুক্ত থাকায় অপারেটর টাচ স্ক্রিন থেকেই পুরো প্ল্যান্ট দেখতে পারেন। গত ৩ মাসে আমরা ওয়্যারিং, মোটর প্যানেল, VFD এবং PLC-র বাস্তব কাজ হাতে-কলমে শিখেছি।`
+        },
+
+        /* FUTURE PROJECT */
+        {
+          slide: '27 / 28', group: 'project', who: 'Team Project', time: '⏱ ~40s',
+          title: 'Future Project — Smart Solar-Grid Hybrid ATS + PLC & VFD',
+          text: `আমাদের ৫টি বিষয়ের জ্ঞান মিলিয়ে একটি ফিউচার প্রজেক্ট তৈরি করেছি: Smart Solar-Grid Hybrid ATS + PLC & VFD। এটি দিনে ফ্রি সোলার, রাতে গ্রিড এবং লোডশেডিংয়ে জেনারেটর চালাবে—আর জেনারেটর চলার সময় PLC নিজেই VFD স্পিড কমিয়ে ডিজেল বাঁচাবে।`
+        },
+        {
+          slide: '28 / 28', group: 'project', who: 'All 5 Members', time: '⏱ ~40s',
+          title: 'Live Process Overview & Thank You',
+          text: `ডায়াগ্রামে দেখুন—সোলার থেকে গ্রিড এবং জেনারেটর ইকো-মোডে অটো সুইচ হচ্ছে। এতে মোটরে ৩৮% বিদ্যুৎ, জেনারেটরে ৪২% ডিজেল এবং ৯৫% ডাউনটাইম বাঁচবে। সবাইকে অনেক ধন্যবাদ—এখন আপনাদের কোনো প্রশ্ন থাকলে করতে পারেন।`
+        }
+      ];
+
+      let activeFilter = 'all';
+      let fontSize = 18;
+      const listEl = document.getElementById('scriptList');
+      const countEl = document.getElementById('visibleCount');
+      const tabsEl = document.getElementById('filterTabs');
+
+      function render() {
+        const filtered = activeFilter === 'all' ? SCRIPTS : SCRIPTS.filter((s) => s.group === activeFilter);
+        countEl.textContent = `${filtered.length}টি স্লাইড`;
+        listEl.innerHTML = filtered
+          .map(
+            (s) => `
+            <article class="script-card">
+              <div class="script-head">
+                <span class="slide-tag">SLIDE ${s.slide} · ${s.who}</span>
+                <span class="time-cue">${s.time}</span>
+              </div>
+              <h2 class="script-title">${s.title}</h2>
+              <p class="script-body">${s.text}</p>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      tabsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        tabsEl.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+
+      document.getElementById('btnFontInc').addEventListener('click', () => {
+        fontSize = Math.min(26, fontSize + 2);
+        document.documentElement.style.setProperty('--script-size', fontSize + 'px');
+      });
+
+      document.getElementById('btnFontDec').addEventListener('click', () => {
+        fontSize = Math.max(14, fontSize - 2);
+        document.documentElement.style.setProperty('--script-size', fontSize + 'px');
+      });
+
+      const themeBtn = document.getElementById('btnTheme');
+      themeBtn.addEventListener('click', () => {
+        const night = document.body.classList.toggle('is-night');
+        themeBtn.textContent = night ? '☀️ Light' : '🌙 Night';
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
